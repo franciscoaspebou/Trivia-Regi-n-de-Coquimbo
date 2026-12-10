@@ -22,7 +22,7 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
+
 
       - name: Instalar dependencias y copiar la trivia al proyecto Android
         run: |
