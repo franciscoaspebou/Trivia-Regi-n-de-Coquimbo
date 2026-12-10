@@ -1,0 +1,8 @@
+{
+	"appId": "cl.fab.triviacoquimbo",
+	"appName": "Trivia Coquimbo",
+	"webDir": "www",
+	"android": {
+		"backgroundColor": "#fbf7f1"
+	}
+}

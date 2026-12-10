@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a3301c">
+<title>Trivia Región de Coquimbo</title>
+<style>
+@font-face{font-family:Archivo;font-weight:400;font-display:swap;src:url(fonts/archivo-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-weight:600;font-display:swap;src:url(fonts/archivo-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-weight:700;font-display:swap;src:url(fonts/archivo-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo Black";font-weight:400;font-display:swap;src:url(fonts/archivo-black-latin-400-normal.woff2) format("woff2")}
+</style>
+<style>
+/* VOICE: lúdico pero serio, como un buen material de aula sobre patrimonio.
+   IDEA: un plato de cerámica diaguita: cada partida "pinta" el plato.
+   PICTURE: plato diaguita con grecas escalonadas en rojo, negro y blanco.
+   COLOUR and TYPE: rojo arcilla, negro, hueso; acento turquesa del Pacífico. Archivo Black + Archivo.
+   LAYOUT: una columna centrada de tarjeta de juego, plato arriba, controles abajo. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f1,#1a1210);--card:light-dark(#ffffff,#261a17);--ink:light-dark(#1d1412,#f6ede4);--mute:light-dark(#6e5d57,#bfaea6);--red:light-dark(#a3301c,#e0644a);--blk:light-dark(#1d1412,#0d0908);--bone:light-dark(#f3e6d6,#3a2a24);--sea:light-dark(#0b7285,#4fc3d4);--ok:light-dark(#2f7d32,#6cc070);--line:light-dark(#e7d9c8,#45342e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:calc(clamp(18px,4vw,40px) + env(safe-area-inset-top)) max(4vw,14px) calc(40px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:center;margin-bottom:22px}
+.hero h1{font-size:clamp(32px,7vw,50px)}
+.hero h1 span{display:block;color:var(--red)}
+.hero p{color:var(--mute);margin:10px 0 0;max-width:40ch}
+.plate{width:100%;aspect-ratio:1;filter:drop-shadow(0 10px 16px rgb(0 0 0 / .18))}
+.plate .spin{transform-origin:110px 110px;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+@media(max-width:600px){.wrap{padding-top:calc(64px + env(safe-area-inset-top))}.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.plate{width:170px;margin:0 auto;grid-row:1}}
+</style>
+<header class="hero">
+  <div>
+    <h1>Trivia de historia <span>Región de Coquimbo</span></h1>
+    <p>Diez preguntas por partida, desde los pueblos originarios hasta el siglo XX, con una explicación después de cada respuesta.</p>
+  </div>
+  <svg class="plate" viewBox="0 0 220 220" aria-hidden="true">
+    <defs>
+      <pattern id="greca" width="24" height="24" patternUnits="userSpaceOnUse">
+        <rect width="24" height="24" fill="#f3e6d6"/>
+        <path d="M0 24V16h6v-6h6V4h6v6h6" fill="none" stroke="#1d1412" stroke-width="3"/>
+        <path d="M0 4h6v6" fill="none" stroke="#a3301c" stroke-width="3"/>
+      </pattern>
+      <radialGradient id="shade" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient>
+    </defs>
+    <circle cx="110" cy="110" r="104" fill="#a3301c"/>
+    <g class="spin" id="spin">
+      <circle cx="110" cy="110" r="92" fill="url(#greca)"/>
+      <circle cx="110" cy="110" r="92" fill="none" stroke="#1d1412" stroke-width="4"/>
+      <g id="rays"></g>
+      <circle cx="110" cy="110" r="52" fill="#a3301c" stroke="#1d1412" stroke-width="4"/>
+      <circle cx="110" cy="110" r="38" fill="#f3e6d6"/>
+      <path d="M110 80l8 14h-16zM110 140l-8-14h16zM80 110l14-8v16zM140 110l-14 8v-16z" fill="#1d1412"/>
+      <circle cx="110" cy="110" r="7" fill="#a3301c"/>
+    </g>
+    <circle cx="110" cy="110" r="104" fill="url(#shade)"/>
+  </svg>
+</header>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 6px 24px rgb(0 0 0 / .06)}
+.lbl{font-weight:700;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--blk);border-color:var(--blk);color:#fbf7f1}
+.chip small{color:inherit;opacity:.7;margin-left:4px}
+.go{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:18px}
+.go:hover{filter:brightness(1.08)}
+.best{color:var(--mute);font-size:14px;text-align:center;margin:12px 0 0}
+.tog{display:flex;align-items:center;gap:12px;margin:0 0 18px;min-height:44px;cursor:pointer;font-weight:600}
+.tog small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.tog input{appearance:none;-webkit-appearance:none;margin:0;width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.tog input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .3);transition:transform .2s}
+.tog input:checked{background:var(--sea)}.tog input:checked::after{transform:translateX(22px)}
+.tog input:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+<section class="card" id="home">
+  <p class="lbl">Elige un tema</p>
+  <div class="chips" id="cats"></div>
+  <label class="tog"><input type="checkbox" id="timed"><span>Modo contrarreloj<small>20 segundos para cada pregunta</small></span></label>
+  <button class="go" id="start">Jugar</button>
+  <p class="best" id="best"></p>
+</section>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:10px}
+.tag{grid-column:1/-1;justify-self:start;background:var(--bone);color:var(--ink);padding:3px 10px;border-radius:999px;font-weight:600}
+.bar{height:8px;border-radius:9px;background:var(--bone);overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.q{font-size:clamp(21px,4.4vw,27px);margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:52px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);display:flex;gap:12px;align-items:center}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bone);font-size:14px}
+.opt:not(:disabled):hover{border-color:var(--ink)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.opt.wrong b{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bone)}
+.fb strong{display:block;margin-bottom:4px}
+.next{margin-top:16px}
+@keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.shake{animation:shake .4s}
+.opt.right.pop{animation:pop .35s}
+.q.in,.opts.in{animation:rise .35s both}.opts.in{animation-delay:.06s}
+.fb{animation:rise .3s both}
+.snd{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:5;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 12px rgb(0 0 0 / .12)}
+.snd svg{width:22px;height:22px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.snd.mus{right:66px}
+.clock{height:6px;border-radius:9px;background:var(--bone);overflow:hidden;margin:-12px 0 18px}
+.clock i{display:block;height:100%;width:100%;background:var(--sea)}
+.clock.low i{background:var(--red)}
+.streak{color:var(--red);font-weight:700}
+.toast{position:fixed;left:50%;top:16%;z-index:6;opacity:0;transform:translateX(-50%);background:var(--blk);color:#fbf7f1;font-family:"Archivo Black",Archivo,sans-serif;font-size:clamp(22px,6vw,32px);padding:12px 24px;border-radius:16px;border:3px solid var(--red);box-shadow:0 10px 30px rgb(0 0 0 / .3);pointer-events:none;white-space:nowrap}
+.toast.on{animation:toast 1.5s ease both}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}
+.plus{position:fixed;z-index:6;font-family:"Archivo Black",Archivo,sans-serif;font-size:26px;color:var(--ok);pointer-events:none;animation:plus .9s ease-out forwards}
+@keyframes plus{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-60px)}}
+.plate.glow{filter:drop-shadow(0 0 22px rgb(224 100 74 / .75))}
+@media (prefers-reduced-motion:reduce){.toast.on{opacity:1;animation:none!important}}
+</style>
+<button class="snd mus" id="mus" aria-label="Apagar música" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/><path id="musx" d="M3 3l18 18" hidden/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="snd" id="snd" aria-label="Silenciar sonido" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sndw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="sndx" d="M17 9l5 6M22 9l-5 6" hidden/></svg></button>
+<canvas id="fx"></canvas>
+<section class="card" id="game" hidden>
+  <div class="top"><span class="tag" id="gcat"></span><span id="gcount"></span><span><span id="gscore"></span> <span class="streak" id="gstreak"></span></span></div>
+  <div class="bar"><i id="gbar"></i></div>
+  <div class="clock" id="gclock" hidden><i id="gtime"></i></div>
+  <h2 class="q" id="gq"></h2>
+  <div class="opts" id="gopts"></div>
+  <div class="fb" id="gfb" hidden></div>
+  <button class="go next" id="gnext" hidden>Siguiente</button>
+</section>
+
+<style>
+.res{text-align:center}
+.big{font-family:"Archivo Black",sans-serif;font-size:clamp(56px,14vw,88px);line-height:1;color:var(--red)}
+.big small{font-size:.4em;color:var(--mute)}
+.res h2{font-size:clamp(24px,5vw,32px);margin:10px 0 6px}
+.res p{color:var(--mute);margin:0 0 20px}
+.rev{text-align:left;margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.rev li{padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:15px}
+.rev li.no{border-left:5px solid var(--red)}.rev li.si{border-left:5px solid var(--ok)}
+.rev span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ghost{min-height:54px;border-radius:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:700}
+@media(max-width:420px){.row{grid-template-columns:1fr}}
+</style>
+<section class="card res" id="end" hidden>
+  <div class="big" id="escore"></div>
+  <h2 id="emsg"></h2>
+  <p id="esub"></p>
+  <div class="row"><button class="go" id="again">Jugar otra vez</button><button class="ghost" id="home2">Cambiar tema</button></div>
+  <ul class="rev" id="erev"></ul>
+</section>
+
+<style>
+footer{margin-top:28px;text-align:center;color:var(--mute);font-size:14px}
+footer b{color:var(--ink)}
+</style>
+<footer><b>FAB · Francisco Aspe Bou</b><br>Historia, memoria y patrimonio regional</footer>
+</div>
+
+<script>
+{
+const CATS=["Pueblos originarios","Conquista y fundación de La Serena","Piratas y corsarios","Iglesias de piedra","Fundos y haciendas","Independencia y siglo XIX","Minería histórica","Historia de Ovalle","Cervecería y comercio local","Sublevación de la Escuadra 1931","Siglo XX","Leyendas de la región","Patrimonio y territorio"];
+// Banco de preguntas: [categoría, pregunta, respuesta correcta, [3 distractores], explicación]
+const Q=[
+// 0 Pueblos originarios
+[0,"¿Qué pueblo es reconocido por su cerámica de diseños geométricos en rojo, negro y blanco, como el «jarro pato»?","Diaguita",["Chango","Aymara","Picunche"],"La cerámica diaguita, con grecas y motivos escalonados, es uno de los sellos culturales de los valles de Elqui, Limarí y Choapa."],
+[0,"¿Qué complejo cultural, uno de los más antiguos de la región, se asocia al uso del tembetá (adorno labial)?","El Molle",["Las Ánimas","Diaguita","Inca"],"El complejo El Molle habitó los valles transversales en los primeros siglos de nuestra era; el tembetá es uno de sus rasgos característicos."],
+[0,"¿Qué complejo cultural antecedió directamente a los diaguitas en los valles de la región?","Las Ánimas",["El Molle","Chinchorro","Atacameño"],"Las Ánimas (aprox. 800–1000 d.C.) es considerado el antecedente directo de la cultura diaguita."],
+[0,"El Valle del Encanto, cerca de Ovalle, es famoso por sus:","Petroglifos y piedras tacitas",["Fortalezas incas","Momias","Salitreras"],"Este monumento nacional reúne petroglifos, pictografías y piedras tacitas asociadas principalmente a la cultura El Molle."],
+[0,"¿Qué pueblo costero navegaba en balsas de cuero de lobo marino?","Changos",["Diaguitas","Mapuches","Selk'nam"],"Los changos fueron pescadores y recolectores marinos de la costa del norte chico."],
+[0,"¿Qué imperio extendió su dominio sobre los valles diaguitas en el siglo XV?","El Imperio inca",["El Imperio azteca","El Imperio español","El reino de Tiwanaku"],"La expansión inca trajo el Qhapaq Ñan y una fase diaguita-inca visible en la cerámica."],
+// 1 Conquista y fundación de La Serena
+[1,"¿Quién fundó La Serena en 1544 por encargo de Pedro de Valdivia?","Juan Bohón",["Francisco de Aguirre","Diego de Almagro","Francisco de Villagra"],"Valdivia encargó a Juan Bohón levantar una ciudad en el norte, junto a la desembocadura del río Elqui."],
+[1,"¿Por qué Valdivia quiso fundar una ciudad en el valle de Coquimbo?","Para tener un punto intermedio entre Santiago y el Perú",["Para vigilar la frontera mapuche","Para explotar el salitre","Para fundar la capital del reino"],"La ciudad debía servir de escala en la ruta entre el Perú y Santiago, junto a una bahía que podía ser puerto."],
+[1,"El nombre «La Serena» recuerda:","La tierra natal de Pedro de Valdivia, en Extremadura",["El buen clima de la bahía","A una santa española","El nombre de un barco"],"Valdivia nació en Villanueva de la Serena, en Extremadura; la primera fundación llevó ese mismo nombre."],
+[1,"¿Qué ocurrió con la primera ciudad fundada por Bohón?","Fue destruida e incendiada por los indígenas de la región",["La arrasó un terremoto","La abandonaron por falta de agua","La tomaron los incas"],"El alzamiento indígena arrasó la ciudad, lo que obligó a una segunda fundación en 1549."],
+[1,"¿Quién refundó La Serena en 1549?","Francisco de Aguirre",["Juan Bohón","García Hurtado de Mendoza","Alonso de Ercilla"],"Aguirre la refundó en agosto de 1549 y levantó un fuerte para su defensa; murió en La Serena en 1581."],
+[1,"¿Con qué nombre refundó Aguirre la ciudad?","San Bartolomé de La Serena",["Santiago del Nuevo Extremo","Villa San Isidro de La Serena","Nuestra Señora de la Merced"],"La refundación de 1549 le dio el nombre de San Bartolomé de La Serena."],
+[1,"Desde La Serena, Francisco de Aguirre cruzó los Andes en 1552 para tomar posesión de:","Tucumán",["Cuyo","Potosí","Buenos Aires"],"Aguirre disputó y tomó posesión de Tucumán, al otro lado de la cordillera."],
+// 2 Piratas y corsarios
+[2,"¿Qué diferenciaba a un corsario de un pirata?","El corsario actuaba con el respaldo de su corona",["El corsario solo atacaba en tierra","El pirata trabajaba para España","No había ninguna diferencia"],"La corona inglesa, aun en paz formal con España, apoyaba a corsarios que atacaban las posesiones castellanas."],
+[2,"¿Qué corsario inglés intentó atacar La Serena en 1578, tras desembarcar en Guayacán?","Francis Drake",["Bartholomew Sharp","Edward Davis","Henry Morgan"],"Drake fue de los primeros en atacar la costa chilena con su nave, el Golden Hind."],
+[2,"¿Cómo terminó el intento de Drake contra La Serena?","Fue rechazado por los vecinos, a caballo y a pie",["Saqueó la ciudad por una semana","Se quedó a vivir en Coquimbo","Hundió todos los barcos del puerto"],"Advertidos de su presencia, unos 300 jinetes y 200 infantes lo obligaron a retirarse."],
+[2,"¿En qué año el pirata Bartholomew Sharp saqueó e incendió La Serena?","1680",["1578","1709","1810"],"Sharp llegó en diciembre de 1680 a una ciudad casi sin defensas."],
+[2,"¿Cuántos días ocupó Sharp La Serena?","Tres días",["Un día","Dos semanas","Seis meses"],"Durante tres días pidió rescate a las autoridades; al no recibirlo, saqueó e incendió la ciudad."],
+[2,"¿Por qué el ataque de Sharp tomó por sorpresa a La Serena?","El gobernador había reforzado solo Valparaíso, Concepción y Valdivia",["La ciudad estaba de fiesta","Sharp llegó por tierra desde Argentina","Venía con bandera española"],"El gobernador Juan Henríquez fue advertido, pero nunca imaginó que el blanco sería La Serena."],
+[2,"Tras incendiar La Serena, ¿hacia dónde siguió Sharp?","El archipiélago de Juan Fernández",["Isla de Pascua","Chiloé","El estrecho de Magallanes"],"Después del ataque, Sharp continuó su viaje hacia Juan Fernández."],
+[2,"¿Qué pirata asaltó nuevamente La Serena en 1686, después de pasar por la bahía de Tongoy?","Edward Davis",["Francis Drake","Thomas Cavendish","John Hawkins"],"Davis recorrió la costa de Limarí y Tongoy antes de caer sobre La Serena."],
+// 3 Iglesias de piedra
+[3,"¿De qué material son las cinco iglesias del centro histórico de La Serena?","Piedra caliza",["Adobe","Ladrillo","Granito importado"],"La «Ruta de las 5 iglesias de piedra caliza» recorre el centro histórico."],
+[3,"¿Por qué apodo se conoce a La Serena?","Ciudad de los campanarios",["Ciudad jardín","Perla del Pacífico","Ciudad de las torres"],"La gran cantidad de iglesias de su casco histórico le dio este apodo."],
+[3,"¿Qué iglesia fue la única que no consumieron las llamas del incendio de 1680?","San Francisco",["La Catedral","Santo Domingo","San Agustín"],"San Francisco resistió el incendio provocado por Sharp; es monumento nacional desde 1977."],
+[3,"¿Quién fue el arquitecto de la actual Catedral de La Serena, iniciada en 1844?","Juan Herbage, francés",["Joaquín Toesca, italiano","Eugenio Joannon, francés","Fermín Vivaceta, chileno"],"Herbage diseñó un templo neoclásico de tres naves; Joannon diseñó en 1912 la parte superior de la torre."],
+[3,"¿Qué hecho impulsó la construcción de la nueva catedral en la década de 1840?","La Serena fue elevada a obispado",["El terremoto de 1922","La visita de un rey","La independencia de Chile"],"Con el obispado, el obispo José Agustín de la Sierra impulsó la obra."],
+[3,"En la escalera al coro de Santo Domingo hay una inscripción con el año en que culminó su construcción. ¿Cuál es?","1775",["1613","1680","1844"],"La obra comenzó con la llegada de los dominicos y terminó en 1775, según la inscripción."],
+[3,"¿Qué le ocurrió a la iglesia de San Agustín en 1912?","Se incendió y fue reconstruida al año siguiente",["La demolieron para hacer un banco","Se convirtió en museo","La trasladaron piedra a piedra"],"Tras el incendio de 1912 se reconstruyó en 1913, con tres naves y estilo ecléctico."],
+// 4 Fundos y haciendas
+[4,"¿Qué título nobiliario obtuvo en 1696 Pedro Cortés, dueño de estancias en Limarí y Choapa?","Marqués de Piedra Blanca de Guana",["Conde de la Conquista","Marqués de Casa Real","Duque de Coquimbo"],"El marquesado de Piedra Blanca de Guana y Guanilla reunía grandes propiedades de la familia Cortés."],
+[4,"Pedro Cortés y Monroy recibió tierras en Huana, al sur de la actual Ovalle, como recompensa por:","Sus servicios en la guerra",["Descubrir una mina de oro","Fundar una iglesia","Comprarlas al rey"],"El gobernador le concedió esas tierras por sus servicios militares."],
+[4,"¿En qué valle estaba la Estancia de Piedra Blanca?","Choapa",["Elqui","Huasco","Aconcagua"],"La familia Cortés tenía tierras en Elqui, Limarí y Choapa; Piedra Blanca estaba en este último."],
+[4,"¿Qué institución colonial permitía heredar completa una gran propiedad al hijo mayor, sin dividirla?","El mayorazgo",["La encomienda","El cabildo","La mita"],"El mayorazgo mantenía unido el patrimonio familiar de generación en generación."],
+[4,"El Museo del Limarí, en Ovalle, nació en terrenos de la ex Hacienda:","El Mirador",["Huana","Tamaya","Quilacán"],"Al construir el Estadio Fiscal de Ovalle allí, apareció un gran cementerio diaguita."],
+[4,"¿En qué museo se conserva el retrato de la Marquesa de Piedra Blanca de Guana, Mercedes Ceballos?","Museo Histórico Gabriel González Videla",["Museo Nacional de Bellas Artes","Museo del Limarí","Museo Gabriela Mistral"],"Fue donado al museo de La Serena por descendientes de la familia Cortés Monroy."],
+// 5 Independencia y siglo XIX
+[5,"¿Qué oficial dirigió la columna del Ejército de los Andes que en 1817 cruzó la cordillera hacia la actual región de Coquimbo?","Juan Manuel Cabot",["Ramón Freire","Juan Gregorio de Las Heras","Bernardo O'Higgins"],"Cabot partió desde San Juan y entró por el paso de Guana y el valle del río Rapel."],
+[5,"¿En qué combate de febrero de 1817 vencieron las fuerzas de Cabot a los realistas en el valle del Limarí?","Combate de Salala",["Batalla de Chacabuco","Batalla de Maipú","Combate de Cerro Grande"],"El triunfo en Salala permitió a los patriotas asegurar la provincia de Coquimbo."],
+[5,"¿Qué líder de la revolución de 1859, venido de Copiapó, fue derrotado en Cerro Grande, cerca de La Serena?","Pedro León Gallo",["José Miguel Carrera","Manuel Montt","Benjamín Vicuña Mackenna"],"La revolución constituyente de Gallo terminó con su derrota en Cerro Grande, en 1859."],
+[5,"Vicuña, fundada en 1821, lleva el nombre de:","Joaquín Vicuña, intendente de Coquimbo",["Benjamín Vicuña Mackenna","El animal andino","Un minero del siglo XIX"],"El intendente Joaquín Vicuña impulsó la fundación de la villa en el valle de Elqui."],
+// 6 Minería histórica
+[6,"¿Qué metal dio fama minera a Andacollo desde tiempos prehispánicos y coloniales?","Oro",["Plata","Salitre","Estaño"],"Los lavaderos de oro de Andacollo se explotaron antes y durante la Colonia."],
+[6,"A fines del siglo XVII, el cobre de Coquimbo se enviaba al Perú para fabricar:","Cañones",["Monedas","Campanas","Ollas"],"Minas pequeñas de Coquimbo abastecían al Perú de cobre para artillería."],
+[6,"La gran producción de plata de Arqueros llevó al gobierno a instalar en La Serena:","Una Casa de Moneda",["Un banco central","Una catedral","Una aduana de plata"],"La Casa de Moneda permitía acuñar allí mismo la plata extraída."],
+[6,"¿Qué ingeniero introdujo los hornos de reverbero para fundir cobre en la década de 1830?","Carlos Lambert",["Ignacio Domeyko","Matías Cousiño","José Santos Ossa"],"Lambert revolucionó la fundición de los sulfuros de cobre y fue dueño de la mina Brillador."],
+[6,"¿Qué empresario hizo fortuna con el cobre de la mina Tamaya, cerca de Ovalle?","José Tomás Urmeneta",["Matías Cousiño","José Santos Ossa","Agustín Edwards"],"Urmeneta creó fundiciones en Tongoy y Guayacán para procesar el mineral de Tamaya."],
+[6,"¿Entre qué años vivió el cobre su «época de gloria» en la región?","1830 y 1870",["1700 y 1750","1910 y 1950","1970 y 2000"],"Coquimbo y Atacama fueron el centro de la minería cuprífera chilena del siglo XIX."],
+[6,"El pueblo de Guayacán nació en 1846 como un establecimiento:","Marítimo y minero",["Agrícola y ganadero","Militar","Religioso"],"Junto a su fundición de cobre se instalaron cientos de ingleses."],
+[6,"¿Qué detuvo el auge minero de Guayacán?","La Primera Guerra Mundial, que cortó los envíos a Europa",["Un tsunami","La Guerra del Pacífico","El fin del oro de Andacollo"],"Entre 1914 y 1918 los barcos dejaron de llevar el mineral a Europa."],
+// 7 Historia de Ovalle
+[7,"La ciudad de Ovalle, fundada en 1831, lleva el nombre de:","José Tomás Ovalle, vicepresidente de Chile",["Un encomendero colonial","Un cacique diaguita","Un santo patrono"],"José Tomás Ovalle había muerto en marzo de 1831, semanas antes de la fundación de la villa."],
+[7,"¿Por qué se eligió el lugar para fundar la Villa de Ovalle?","Por ser equidistante entre la cordillera y el mar",["Por tener un puerto natural","Por estar junto a una mina de plata","Porque allí murió un héroe"],"La asamblea provincial de Coquimbo buscaba un punto estratégico entre Combarbalá y La Serena."],
+[7,"¿Qué pueblo fue el principal de la comarca del Limarí hasta la fundación de Ovalle?","Barraza",["Sotaquí","Tuquí","Monte Patria"],"Barraza ejerció como centro de la comarca hasta 1831."],
+[7,"¿Cuál es el apodo tradicional de Ovalle?","La Perla del Limarí",["La Ciudad de los Campanarios","La Joya del Norte","La Puerta del Desierto"],"El apodo alude a su lugar en el valle del río Limarí."],
+[7,"Según estudios recientes, dos ex oficiales que sirvieron a la naciente villa de Ovalle (1831-1848) habían estado antes al servicio de:","Napoleón Bonaparte",["Simón Bolívar","El rey de España","La Corona británica"],"Coustillac y Margutt, ex oficiales napoleónicos, trabajaron en la nueva villa."],
+[7,"¿Qué cultura está mejor representada en las colecciones del Museo del Limarí?","Diaguita",["Inca","Mapuche","Atacameña"],"El museo resguarda una de las colecciones diaguitas más ricas del valle del Limarí."],
+// 8 Cervecería y comercio local
+[8,"¿Quién fundó en 1867 la cervecería que más tarde sería la Floto de La Serena?","Enrique Federico Floto, inmigrante alemán",["Joaquín Plagemann, de Valparaíso","Carlos Anwandter, de Valdivia","Un monje franciscano"],"Floto llegó desde Alemania y levantó una de las grandes industrias de la ciudad."],
+[8,"¿Con qué nombre nació la cervecería de Floto?","Cervecería Alemana",["Cervecería Serenense","Cervecería del Elqui","Cervecería Búfalo"],"Así la llamó su fundador en 1867."],
+[8,"En 1893 la empresa pasó a manos del segundo hijo de la familia, que le dio su nombre. ¿Quién era?","Adolfo Floto",["Federico Floto","Ricardo Neuenborn","Teodoro Freudenburg"],"Bajo la razón social Adolfo Floto y Cía., la cervecería vivió su mejor época."],
+[8,"¿Cómo se llamaba la marca de cerveza que registró la Cervecería Floto?","Búfalo",["Escudo","Cristal","Kunstmann"],"La Floto fue pionera en registrar una marca para esta bebida y en usar botellas de vidrio."],
+[8,"¿Qué empresa compró la Cervecería Floto en 1950?","CCU (Compañía Cervecerías Unidas)",["Cervecería Kunstmann","Cervecería Austral","Codelco"],"Su edificio, hoy conocido como la ex CCU, es parte del patrimonio industrial del centro histórico."],
+[8,"A comienzos del siglo XX, ¿qué inmigrantes se destacaron en el comercio de La Serena, Coquimbo y Ovalle?","Palestinos y sirios",["Japoneses","Irlandeses","Rusos"],"Apellidos como Jacob, Salomón o Ziede se asocian al comercio y a cargos públicos locales."],
+[8,"El Barrio Inglés de Coquimbo y la colonia de Guayacán recuerdan la llegada de británicos atraídos por:","El auge del cobre",["La pesca de ballenas","El cultivo de la papaya","La construcción de observatorios"],"Capitales y técnicos ingleses siguieron el auge minero del siglo XIX."],
+// 9 Sublevación de la Escuadra 1931
+[9,"¿En qué puerto comenzó la sublevación de la Escuadra de 1931?","Coquimbo",["Valparaíso","Talcahuano","Antofagasta"],"Empezó la noche del 31 de agosto al 1 de septiembre de 1931, con la flota fondeada en Coquimbo."],
+[9,"¿En qué buque los marineros apresaron primero a sus oficiales?","El acorazado Almirante Latorre",["La Esmeralda","El Huáscar","El crucero O'Higgins"],"La revuelta se extendió desde el Latorre a todas las unidades fondeadas en la bahía."],
+[9,"¿Qué detonó la sublevación?","El anuncio de una fuerte rebaja de sueldos",["La muerte de un almirante","Una derrota naval","La llegada de Pinochet"],"En plena crisis, el ministro Pedro Blanquier anunció un recorte del 30 % a los sueldos públicos."],
+[9,"¿Quién gobernaba Chile durante la sublevación?","El vicepresidente Manuel Trucco",["Carlos Ibáñez del Campo","Arturo Alessandri","Juan Esteban Montero como presidente electo"],"Ibáñez había caído en julio de 1931; Trucco ejercía como vicepresidente."],
+[9,"¿Qué hizo la Fuerza Aérea el 6 de septiembre de 1931 en Coquimbo?","Bombardeó la escuadra sublevada",["Lanzó volantes de paz","Trajo víveres a los marineros","Fotografió la costa"],"Fue el bautismo de fuego de la joven aviación; el único impacto fue en el submarino Quidora."],
+[9,"¿A qué otra base naval se extendió la sublevación?","Talcahuano",["Puerto Williams","Iquique","Punta Arenas"],"El 3 de septiembre se sumó Talcahuano; el Ejército tomó la base el día 6."],
+[9,"¿Cómo terminó la sublevación?","Con la rendición de los marineros, que luego fueron indultados",["Con un cambio de bandera","Con la independencia de Coquimbo","Con el hundimiento de la flota"],"Hubo condenas, incluso a muerte, pero nadie fue ejecutado y al año siguiente fueron indultados."],
+// 10 Siglo XX
+[10,"¿En qué ciudad nació Gabriela Mistral en 1889?","Vicuña",["La Serena","Montegrande","Ovalle"],"Lucila Godoy Alcayaga nació en Vicuña y pasó su infancia en el valle de Elqui."],
+[10,"¿En qué año recibió Gabriela Mistral el Premio Nobel de Literatura?","1945",["1939","1951","1971"],"Fue la primera persona latinoamericana en recibir el Nobel de Literatura."],
+[10,"¿En qué pueblo del valle de Elqui descansan los restos de Gabriela Mistral?","Montegrande",["Pisco Elqui","Paihuano","Diaguitas"],"Ella misma pidió ser sepultada en Montegrande, el pueblo de su infancia."],
+[10,"¿Qué presidente, nacido en La Serena, impulsó el Plan Serena?","Gabriel González Videla",["Pedro Aguirre Cerda","Carlos Ibáñez del Campo","Jorge Alessandri"],"El Plan Serena, de mediados del siglo XX, transformó la imagen urbana de la ciudad."],
+[10,"¿Qué estilo arquitectónico predomina en los edificios del Plan Serena?","Neocolonial",["Neogótico","Art déco","Brutalista"],"El plan buscó dar a la ciudad una imagen colonial unificada."],
+[10,"¿Qué ícono de la costa de La Serena se construyó como parte del Plan Serena?","El Faro Monumental",["La Cruz del Tercer Milenio","La Mezquita de Coquimbo","El Fuerte Lambert"],"El faro de la Avenida del Mar es una de las obras emblemáticas del plan."],
+[10,"¿En qué año Chile creó la denominación de origen del pisco?","1931",["1900","1964","1990"],"La denominación de origen incluye los valles de Elqui, Limarí y Choapa."],
+[10,"¿Qué observatorio internacional, cerca de Vicuña, comenzó a operar en la década de 1960?","Cerro Tololo",["ALMA","Paranal","Las Campanas"],"Tololo inauguró la llegada de la gran astronomía a la región."],
+[10,"El terremoto de magnitud 8,3 que generó un tsunami en Coquimbo ocurrió el:","16 de septiembre de 2015",["27 de febrero de 2010","3 de marzo de 1985","1 de abril de 2014"],"Su epicentro estuvo frente a la provincia de Choapa y el tsunami golpeó con fuerza el puerto de Coquimbo."],
+// 11 Leyendas
+[11,"Según la leyenda, ¿qué frase escuchó el indígena que encontró la imagen de la Virgen de Andacollo?","«¡Anda, Collo!»",["«¡Ven, Andrés!»","«¡Sube al cerro!»","«¡Busca el oro!»"],"De ese llamado vendría, según la tradición, el nombre del pueblo."],
+[11,"En la leyenda, ¿qué hacía Collo cuando encontró a la Virgen?","Buscaba leña o un tesoro en los cerros",["Pescaba en la costa","Cuidaba llamas en el altiplano","Rezaba en una iglesia"],"Hay varias versiones: en una partía un árbol, en otra seguía un sueño que le prometía riquezas."],
+[11,"Una interpretación vincula el nombre de Andacollo con una mujer mítica que, en la ladera del cerro, cuidaba:","El oro del Inca",["El agua del río","Las llamas sagradas","El fuego del volcán"],"Se la conoce como la Huanta Colla, guardiana del oro escondido en el corazón del cerro."],
+[11,"¿Qué corsario, según la leyenda, habría enterrado un tesoro en la bahía de La Herradura o Guayacán?","Francis Drake",["Bartholomew Sharp","Lord Cochrane","Arturo Prat"],"Varios buscadores han intentado en vano dar con el supuesto botín."],
+[11,"Según la tradición, la Virgen del Rosario de la iglesia de Santo Domingo salvó a los serenenses de:","Una inundación",["Un incendio","Un ataque pirata","Una peste"],"Se cuenta que las aguas retrocedieron gracias a la imagen."],
+[11,"¿Quién recogió leyendas y relatos de la ciudad en «Tradiciones serenenses» (1883)?","Manuel Concha",["Gabriela Mistral","Benjamín Vicuña Mackenna","Diego Barros Arana"],"Concha también escribió la «Crónica de La Serena» (1871), que rescata relatos orales y actas del Cabildo."],
+[11,"¿Qué dos leyendas de la región llevó la Biblioteca Regional a libros pop-up en 2022?","La Lola y El Macho Cabrío",["La Pincoya y El Trauco","La Llorona y El Caleuche","La Calchona y El Basilisco"],"Fueron recopiladas de relatos orales de adultos mayores por Óscar Riveros."],
+// 12 Patrimonio y territorio
+[12,"¿Qué danza ritual de la fiesta de Andacollo fue reconocida por la UNESCO como Patrimonio Cultural Inmaterial?","El baile chino",["La cueca","El trote","La diablada"],"Los bailes chinos, con sus flautas y saltos, fueron inscritos por la UNESCO en 2014."],
+[12,"¿En qué ciudad se encuentra la Cruz del Tercer Milenio?","Coquimbo",["La Serena","Ovalle","Vicuña"],"Se levanta en el cerro El Vigía y se construyó en torno al año 2000."],
+[12,"El Parque Nacional Bosque Fray Jorge es notable porque conserva:","Un bosque relicto de tipo valdiviano en pleno semiárido",["El único glaciar de la región","Un bosque de araucarias","Una colonia de pingüinos emperador"],"La neblina costera mantiene este bosque; es reserva de la biosfera de la UNESCO desde 1977."],
+[12,"¿Cuál es la capital de la provincia de Choapa?","Illapel",["Salamanca","Los Vilos","Canela"],"La región tiene tres provincias: Elqui (capital Coquimbo), Limarí (Ovalle) y Choapa (Illapel)."],
+[12,"La combarbalita, piedra usada en artesanía, toma su nombre de la comuna de:","Combarbalá",["Punitaqui","Monte Patria","Río Hurtado"],"Es una piedra ornamental de colores exclusiva de la zona."]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+let cat=-1,deck=[],i=0,score=0,log=[],turn=0,streak=0,bestStreak=0,timed=store.get("tcq-timed")===true,clock=null,tLeft=0;
+const LIMIT=20;
+
+// ---------- Audio: todo sintetizado con Web Audio, sin archivos ----------
+let ac=null,fxBus=null,musBus=null,noise=null;
+let muted=store.get("tcq-mute")===true,musicOn=store.get("tcq-music")!==false;
+function ctx(){
+  try{
+    if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
+      fxBus=ac.createGain();fxBus.gain.value=1;fxBus.connect(ac.destination);
+      musBus=ac.createGain();musBus.gain.value=.0001;musBus.connect(ac.destination);
+      noise=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=noise.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1}
+    if(ac.state==="suspended")ac.resume();return ac
+  }catch(e){return null}
+}
+// nota: frecuencia, inicio absoluto, duración, opciones, bus
+function play(f,t,d,{type="triangle",vol=.18,to=null,vib=0,att=.015}={},bus){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);
+  if(vib){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=5.5;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(vib,t+d*.5);l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+d)}
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(bus);o.start(t);o.stop(t+d+.03);
+}
+function hiss(t,d,vol,freq,bus){
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=noise;f.type="highpass";f.frequency.value=freq;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  s.connect(f).connect(g).connect(bus);s.start(t);s.stop(t+d+.02);
+}
+const boom=(t,vol,bus)=>play(150,t,.32,{type:"sine",vol,to:48,att:.004},bus);
+function tone(f,d,o={}){if(muted||!ctx())return;play(f,ac.currentTime+(o.at||0),d,o,fxBus)}
+function sfxBoom(at=0,vol=.55){if(muted||!ctx())return;boom(ac.currentTime+at,vol,fxBus)}
+function sfxHiss(at,d,vol,fr){if(muted||!ctx())return;hiss(ac.currentTime+at,d,vol,fr,fxBus)}
+const SFX={
+  tap:()=>tone(880,.06,{type:"sine",vol:.08}),
+  start:()=>{[440,523,587,659,784].forEach((f,k)=>tone(f,.28,{at:k*.11,vol:.14,vib:6}));sfxBoom(0);sfxBoom(.44)},
+  right:()=>{tone(784,.14,{vol:.16});tone(1047,.22,{at:.1,vol:.16});tone(1319,.3,{at:.2,vol:.12});sfxHiss(0,.12,.05,6000)},
+  wrong:()=>{tone(220,.32,{type:"sawtooth",vol:.07,to:130});tone(233,.32,{type:"square",vol:.03,to:140});sfxBoom(0,.35)},
+  next:()=>{tone(520,.08,{type:"sine",vol:.07,to:780});sfxHiss(0,.18,.04,3000)},
+  tick:k=>tone(600+k*40,.05,{type:"square",vol:.03}),
+  clock:urgent=>{tone(urgent?1200:900,.05,{type:"square",vol:urgent?.06:.035})},
+  timeout:()=>{tone(392,.18,{type:"square",vol:.06});tone(311,.18,{type:"square",vol:.06,at:.18});tone(262,.4,{type:"square",vol:.06,at:.36,to:200});sfxBoom(.36,.4)},
+  streak:n=>{const base=[659,784,880,1047,1175];base.slice(0,Math.min(5,2+Math.floor(n/2))).forEach((f,k)=>tone(f,.2,{at:k*.07,vol:.12,vib:4}));sfxBoom(0,.6);sfxBoom(.15,.4);sfxHiss(.05,.4,.06,5000)},
+  record:()=>{[784,988,1175,1568].forEach((f,k)=>tone(f,.35,{at:.9+k*.12,vol:.12,vib:5}));sfxBoom(.9);sfxBoom(1.26)},
+  end:p=>{const n=p>=.7?[523,659,784,1047,784,1047]:p>=.4?[523,587,659,784]:[392,349,330,262];n.forEach((f,k)=>tone(f,.3,{at:k*.13,vol:.15,vib:p>=.7?5:0}));if(p>=.7){sfxBoom(0);sfxBoom(.39);sfxBoom(.65)}}
+};
+
+// ---------- Música de fondo: huayno pentatónico generado en vivo ----------
+// Escala pentatónica de La menor, como de quena; bombo con pulso de huayno (larga-corta-corta).
+const PENTA=[440,523.25,587.33,659.25,783.99,880,1046.5];
+const CHORDS=[[220,261.6,329.6],[261.6,329.6,392],[196,246.9,293.7],[220,261.6,329.6]]; // Lam Do Sol Lam
+const BASS=[110,130.8,98,110];
+const STEP=60/96/4; // semicorchea a 96 ppm
+let mTimer=null,mNext=0,mStep=0,mNote=2,phrase=[];
+function newPhrase(){ // un compás de melodía: [paso, duración en pasos]
+  const r=[[0,4],[4,2],[6,2],[8,6],[14,2]],alt=[[0,2],[2,2],[4,4],[8,2],[10,2],[12,4]],rest=[];
+  return [r,alt,r,rest][Math.floor(Math.random()*4)];
+}
+function musicStep(s,t){
+  const bar=Math.floor(s/16)%4,st=s%16;
+  if(st===0)phrase=(Math.floor(s/16)%8>=6)?[]:newPhrase();
+  if(st%4===0)boom(t,st===0?.42:.3,musBus);              // bombo en cada pulso
+  if(st%4===2||st%4===3)hiss(t,.05,.035,7000,musBus);     // chajchas
+  if(st===0||st===8)play(BASS[bar],t,STEP*7,{type:"sine",vol:.22},musBus);
+  if(st===2||st===6||st===10||st===14)CHORDS[bar].forEach((f,k)=>play(f*2,t+k*.012,.16,{type:"square",vol:.022,att:.003},musBus)); // rasgueo tipo charango
+  for(const [p,d] of phrase)if(p===st){
+    mNote=Math.max(0,Math.min(PENTA.length-1,mNote+[-2,-1,-1,1,1,2,0][Math.floor(Math.random()*7)]));
+    if(st===0&&bar===3)mNote=0; // cierra en la tónica
+    play(PENTA[mNote],t,STEP*d*.95,{type:"triangle",vol:.07,vib:7,att:.04},musBus);
+    hiss(t,.06,.012,4000,musBus); // soplo de la quena
+  }
+}
+function musicStart(){
+  if(!musicOn||!ctx()||mTimer)return;
+  musBus.gain.cancelScheduledValues(ac.currentTime);musBus.gain.setTargetAtTime(.55,ac.currentTime,.4);
+  mNext=ac.currentTime+.1;
+  mTimer=setInterval(()=>{while(mNext<ac.currentTime+.2){musicStep(mStep,mNext);mNext+=STEP;mStep++}},50);
+}
+function musicStop(){
+  if(!mTimer)return;clearInterval(mTimer);mTimer=null;
+  if(ac)musBus.gain.setTargetAtTime(.0001,ac.currentTime,.15);
+}
+function drawSnd(){
+  $("snd").setAttribute("aria-pressed",muted);$("snd").setAttribute("aria-label",muted?"Activar efectos de sonido":"Silenciar efectos de sonido");
+  $("sndw").toggleAttribute("hidden",muted);$("sndx").toggleAttribute("hidden",!muted);
+  $("mus").setAttribute("aria-pressed",musicOn);$("mus").setAttribute("aria-label",musicOn?"Apagar música":"Encender música");
+  $("musx").toggleAttribute("hidden",musicOn);
+}
+$("snd").addEventListener("click",()=>{muted=!muted;store.set("tcq-mute",muted);drawSnd();SFX.tap()});
+$("mus").addEventListener("click",()=>{musicOn=!musicOn;store.set("tcq-music",musicOn);drawSnd();musicOn?musicStart():musicStop()});
+document.addEventListener("visibilitychange",()=>{if(!ac)return;if(document.hidden){ac.suspend()}else{ac.resume()}});
+drawSnd();
+
+// ---------- Efectos visuales ----------
+const parts=[];let raf=0;
+function burst(x,y,n,power){
+  if(calm)return;const col=["#a3301c","#1d1412","#f3e6d6","#0b7285"];
+  for(let k=0;k<n;k++)parts.push({x,y,vx:(Math.random()-.5)*power,vy:-Math.random()*power-2,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:col[k%4],life:150});
+  if(!raf)raf=requestAnimationFrame(loop);
+}
+function loop(){
+  const c=$("fx"),x=c.getContext("2d");
+  if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}
+  x.clearRect(0,0,c.width,c.height);
+  for(let k=parts.length-1;k>=0;k--){const p=parts[k];p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;
+    if(--p.life<=0||p.y>c.height+40){parts.splice(k,1);continue}
+    x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}
+  raf=parts.length?requestAnimationFrame(loop):0;
+}
+const confetti=n=>burst(innerWidth/2,innerHeight*.35,n,13);
+function plusOne(el){
+  const r=el.getBoundingClientRect(),s=document.createElement("span");
+  s.className="plus";s.textContent="+1";s.style.left=(r.right-56)+"px";s.style.top=(r.top-6)+"px";
+  document.body.appendChild(s);setTimeout(()=>s.remove(),950);
+}
+function toast(t){const e=$("toast");e.textContent=t;again(e,"on")}
+const again=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+let rays="";for(let k=0;k<16;k++){rays+=`<rect x="107" y="58" width="6" height="16" fill="#1d1412" transform="rotate(${k*22.5} 110 110)"/>`}
+$("rays").innerHTML=rays;
+const spin=(deg=45)=>{turn+=deg;$("spin").style.transform=`rotate(${turn}deg)`};
+
+// ---------- Juego ----------
+function chips(){
+  const all=[["Todos",-1,Q.length],...CATS.map((c,n)=>[c,n,Q.filter(q=>q[0]===n).length])];
+  $("cats").innerHTML=all.map(([t,n,c])=>`<button class="chip" data-c="${n}" aria-pressed="${n===cat}">${esc(t)}<small>${c}</small></button>`).join("");
+  const b=store.get("tcq-best2")||{};const v=b[cat];
+  $("best").textContent=v!=null?`Tu mejor puntaje en este tema: ${v} de ${Math.min(10,count())}`:"Tu mejor puntaje aparecerá aquí.";
+}
+const count=()=>Q.filter(q=>cat<0||q[0]===cat).length;
+$("cats").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;SFX.tap();cat=+b.dataset.c;store.set("tcq-cat2",cat);chips()});
+$("timed").checked=timed;
+$("timed").addEventListener("change",e=>{timed=e.target.checked;store.set("tcq-timed",timed);SFX.tap()});
+function show(id){for(const s of["home","game","end"])$(s).hidden=s!==id;window.scrollTo({top:0,behavior:calm?"auto":"smooth"})}
+function start(){SFX.start();musicStart();spin(90);deck=shuffle(Q.filter(q=>cat<0||q[0]===cat)).slice(0,10);i=0;score=0;log=[];streak=0;bestStreak=0;show("game");ask()}
+function drawScore(){
+  $("gscore").textContent=`${score} ${score===1?"acierto":"aciertos"}`;
+  $("gstreak").textContent=streak>=2?`· racha ${streak}`:"";
+  document.querySelector(".plate").classList.toggle("glow",streak>=3);
+}
+function stopClock(){if(clock){clearInterval(clock);clock=null}}
+function runClock(){
+  stopClock();$("gclock").hidden=!timed;if(!timed)return;
+  tLeft=LIMIT;let last=LIMIT;const t0=performance.now();
+  $("gclock").classList.remove("low");$("gtime").style.width="100%";
+  clock=setInterval(()=>{
+    tLeft=Math.max(0,LIMIT-(performance.now()-t0)/1000);
+    $("gtime").style.width=`${tLeft/LIMIT*100}%`;
+    const s=Math.ceil(tLeft);
+    if(s<last){last=s;if(s<=5&&s>0){SFX.clock(s<=3);$("gclock").classList.add("low")}}
+    if(tLeft<=0){stopClock();answer(null)}
+  },100);
+}
+function ask(){
+  const q=deck[i];
+  $("gcat").textContent=CATS[q[0]];
+  $("gcount").textContent=`Pregunta ${i+1} de ${deck.length}`;
+  drawScore();
+  $("gbar").style.width=`${i/deck.length*100}%`;
+  $("gq").textContent=q[1];
+  const opts=shuffle([q[2],...q[3]]);
+  $("gopts").innerHTML=opts.map((o,n)=>`<button class="opt" data-v="${esc(o)}"><b>${"ABCD"[n]}</b><span>${esc(o)}</span></button>`).join("");
+  $("gfb").hidden=true;$("gnext").hidden=true;
+  again($("gq"),"in");again($("gopts"),"in");
+  runClock();
+}
+function answer(b){
+  stopClock();
+  const q=deck[i],ok=!!b&&b.dataset.v===q[2];
+  for(const o of $("gopts").children){o.disabled=true;if(o.dataset.v===q[2])o.classList.add("right")}
+  if(!b){SFX.timeout();again($("game"),"shake");buzz([80,40,80]);streak=0}
+  else if(!ok){b.classList.add("wrong");SFX.wrong();again($("game"),"shake");buzz([80,40,80]);streak=0}
+  else{
+    score++;streak++;bestStreak=Math.max(bestStreak,streak);spin();b.classList.add("pop");buzz(30);plusOne(b);
+    const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,streak>=3?36:18,streak>=3?11:8);
+    if(streak>=3){SFX.streak(streak);toast(streak>=5?`¡Imparable! Racha de ${streak}`:`¡Racha de ${streak}!`)}else SFX.right();
+  }
+  log.push([q,ok,b?b.dataset.v:"sin respuesta"]);
+  const head=!b?"Se acabó el tiempo.":ok?"¡Correcto!":"No era esa.";
+  $("gfb").innerHTML=`<strong>${head}</strong>${ok?"":`La respuesta es: ${esc(q[2])}. `}${esc(q[4])}`;
+  $("gfb").hidden=false;drawScore();
+  $("gnext").textContent=i===deck.length-1?"Ver resultado":"Siguiente";$("gnext").hidden=false;$("gnext").focus();
+}
+$("gopts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;answer(b)});
+$("gnext").addEventListener("click",()=>{SFX.next();i++;i<deck.length?ask():end()});
+function end(){
+  stopClock();
+  const n=deck.length,p=score/n;
+  $("emsg").textContent=p===1?"¡Perfecto! Eres guardián del patrimonio":p>=.7?"¡Muy bien! Conoces tu región":p>=.4?"Buen intento, vas por buen camino":"A repasar la historia regional";
+  const b=store.get("tcq-best2")||{};const prev=b[cat];const record=prev!=null&&score>prev;const nb=Math.max(prev??0,score);b[cat]=nb;store.set("tcq-best2",b);
+  $("esub").textContent=`${cat<0?"Todos los temas":CATS[cat]}${timed?" · contrarreloj":""} · mejor racha: ${bestStreak} · tu mejor puntaje: ${nb} de ${n}`;
+  $("erev").innerHTML=log.map(([q,ok,a])=>`<li class="${ok?"si":"no"}">${esc(q[1])}<span>${ok?"✓ ":"✗ Respondiste: "+esc(a)+" · Correcta: "}${esc(q[2])}</span></li>`).join("");
+  document.querySelector(".plate").classList.remove("glow");
+  show("end");
+  // el puntaje sube contando, con un tic por punto
+  let k=0;$("escore").innerHTML=`0<small>/${n}</small>`;
+  const up=()=>{if(k>=score){SFX.end(p);if(p>=.7)confetti(p===1?220:120);if(record){SFX.record();setTimeout(()=>{toast("¡Nuevo récord!");confetti(80)},900)}return}
+    k++;SFX.tick(k);$("escore").innerHTML=`${k}<small>/${n}</small>`;setTimeout(up,calm?0:110)};
+  setTimeout(up,250);
+}
+$("start").addEventListener("click",start);
+$("again").addEventListener("click",start);
+$("home2").addEventListener("click",()=>{SFX.tap();chips();show("home")});
+const saved=store.get("tcq-cat2");if(typeof saved==="number"&&saved>=-1&&saved<CATS.length)cat=saved;
+chips();
+}
+</script>
+</body>
+</html>

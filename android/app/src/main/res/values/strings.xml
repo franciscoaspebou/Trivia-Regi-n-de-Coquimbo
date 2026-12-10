@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Trivia Coquimbo</string>
+    <string name="title_activity_main">Trivia Coquimbo</string>
+    <string name="package_name">cl.fab.triviacoquimbo</string>
+    <string name="custom_url_scheme">cl.fab.triviacoquimbo</string>
+</resources>
